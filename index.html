@@ -1333,7 +1333,7 @@ function frame(){
   $$('.phero .bgimg').forEach(b=>{if(y<h)b.style.translate=`0 ${y*.3}px`});
   logoTick(vel);
   if(!EDIT)mqx-=1.2+vel;$$('.mq2').forEach(m=>{const w=m.scrollWidth/2;if(w)m.style.transform=`translateX(${((mqx*.6%w)+w)%w-w}px)`});$$('.mq').forEach((mq,i)=>{const w=mq.scrollWidth/2;if(!w)return;let x=((mqx%w)+w)%w-w;if(i%2)x=-w-x;mq.style.transform=`translateX(${x}px) skewX(${-Math.min(vel,12)}deg)`})
-  nav.classList.toggle('scrolled',y>60);nav.classList.toggle('hide',y>lastY&&y>h*.8&&!document.body.classList.contains('menu-open'));lastY=y;
+  nav.classList.toggle('scrolled',y>60);{const dy=y-lastY;if(y<=h*.8||document.body.classList.contains('menu-open')){nav.classList.remove('hide');lastY=y}else if(Math.abs(dy)>12){nav.classList.toggle('hide',dy>0);lastY=y}}
   prog.style.transform=`scaleX(${y/Math.max(1,document.body.scrollHeight-h)})`;
   requestAnimationFrame(frame);
 }
